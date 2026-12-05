@@ -10,6 +10,7 @@
 - **Location:** up to 1,000 points, using `1000 · e^(−km/180)`. That's about 570 points at 100 km and 330 at 200 km.
 - **Price:** up to 1,000 points, using `1000 · e^(−£off/0.60)`. That's about 850 points if you're 10p out, 435 at 50p and 190 at £1.
 - **Hint:** reveals the county and nation, but halves that round's location points.
+- **🔒 Lock region:** draw a loop on the map (mouse or finger; two fingers or *Move map* to pan) and all 10 pubs come from inside it. You need at least 10 eligible pubs. Location scoring scales with the area's size (`scale = clamp(diagonal/4, 2 km, 180 km)`). The area is stored in the link, so challenges replay the same area.
 - **Modes:** *Mixed bag* asks about a different well-known draught every round. *Guinness*, *Carling* and *Stella Artois* use the same pint every round. *No photos* is hard mode: you only get the pub's name.
 - **Today's crawl:** everyone gets the same 10 pubs that day.
 - **Challenge a mate:** shares a link with the same seed, so your friend plays the same pubs and sees your score to beat.
@@ -17,7 +18,7 @@
 
 ## Where the data comes from
 
-Every pub is one of the ~800 UK **J D Wetherspoon** pubs, and every price is the pub's own current price. The prices come from the Wetherspoon order-and-pay app's API, which is the same data the app shows when you order at the table. That's the best per-pub source of real pint prices in the UK:
+Every pub is one of the 791 UK **J D Wetherspoon** pubs that serve draught, and every price is the pub's own current price. The prices come from the Wetherspoon order-and-pay app's API, which is the same data the app shows when you order at the table. That's the best per-pub source of real pint prices in the UK:
 
 - It's set by the pubs themselves, not crowdsourced or estimated.
 - It covers all four nations.

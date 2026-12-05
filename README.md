@@ -1,0 +1,63 @@
+# 🍺 Pint Point
+
+**Find the pub. Price the pint.** A UK pub geography game: you get 10 real pubs, one at a time. For each one, drop a pin on the map where you think it is, then use the slider to guess what a pint costs there.
+
+▶ **Play:** https://alexhogarth.github.io/pint-point/
+
+## How it plays
+
+- **10 rounds.** Each round shows the pub's name and photos, with a pun for every round. The address stays hidden until you lock in.
+- **Location:** up to 1,000 points, using `1000 · e^(−km/180)`. That's about 570 points at 100 km and 330 at 200 km.
+- **Price:** up to 1,000 points, using `1000 · e^(−£off/0.60)`. That's about 850 points if you're 10p out, 435 at 50p and 190 at £1.
+- **Hint:** reveals the county and nation, but halves that round's location points.
+- **Modes:** *Mixed bag* asks about a different well-known draught every round. *Guinness*, *Carling* and *Stella Artois* use the same pint every round. *No photos* is hard mode: you only get the pub's name.
+- **Today's crawl:** everyone gets the same 10 pubs that day.
+- **Challenge a mate:** shares a link with the same seed, so your friend plays the same pubs and sees your score to beat.
+- Personal bests are saved in the browser (`localStorage`).
+
+## Where the data comes from
+
+Every pub is one of the ~800 UK **J D Wetherspoon** pubs, and every price is the pub's own current price. The prices come from the Wetherspoon order-and-pay app's API, which is the same data the app shows when you order at the table. That's the best per-pub source of real pint prices in the UK:
+
+- It's set by the pubs themselves, not crowdsourced or estimated.
+- It covers all four nations.
+- Prices genuinely vary by pub. For example, a pint of Carling costs £2.99 in Sheffield and £4.99 at Euston.
+
+Other sources considered:
+
+- **[Guinndex](https://guinndex.ai):** only covers Ireland. Its UK version is a third-party database with no reuse licence.
+- **Crowdsourced apps:** these have sparse coverage and no open data.
+- **ONS / CGA averages:** these are regional, not per pub.
+
+The location, address and photos (hotlinked from jdwetherspoon.com) come from the same app data. Each pub keeps the pint price of every draught on its main drinks menu.
+
+Fan-made and not affiliated with J D Wetherspoon. Map tiles © OpenStreetMap contributors.
+
+## Layout
+
+```
+site/                 the static game (GitHub Pages serves this)
+  index.html  style.css  app.js
+  data/pubs.json      built by tools/build_data.py
+  vendor/leaflet/     Leaflet 1.9.4 (BSD-2)
+tools/
+  fetch_wetherspoon.py  polite (~1 req/s), resumable fetch into data-raw/ws/
+  build_data.py         data-raw/ws/*.json -> site/data/pubs.json (+ coverage stats)
+  deploy.sh             publish site/ to the gh-pages branch
+  og.html               source of site/og.png (link preview card)
+```
+
+## Refreshing prices
+
+```bash
+python3 tools/fetch_wetherspoon.py --refresh   # ~70 min for ~800 pubs
+python3 tools/build_data.py
+git add site/data/pubs.json && git commit -m "Refresh pint prices"
+tools/deploy.sh
+```
+
+## Running locally
+
+```bash
+cd site && python3 -m http.server 8000   # then open http://localhost:8000
+```

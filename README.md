@@ -7,6 +7,7 @@
 ## How it plays
 
 - **10 rounds.** Each round shows the pub's name and photos, with a pun for every round. The address stays hidden until you lock in.
+- **Price only:** an alternative game type. You're shown the pub's name, photos and address, and the map shows where it is. You only guess the price, so it's 10,000 points max, with separate personal bests. Works with any pint choice and with a locked region.
 - **Location:** up to 1,000 points, using `1000 · e^(−km/180)`. That's about 570 points at 100 km and 330 at 200 km.
 - **Price:** up to 1,000 points, using `1000 · e^(−£off/0.60)`. That's about 850 points if you're 10p out, 435 at 50p and 190 at £1.
 - **Hint:** reveals the county and nation, but halves that round's location points.

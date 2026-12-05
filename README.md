@@ -2,7 +2,7 @@
 
 **Find the pub. Price the pint.** A UK pub geography game: you get 10 real pubs, one at a time. For each one, drop a pin on the map where you think it is, then use the slider to guess what a pint costs there.
 
-▶ **Play:** https://alexhogarth.github.io/pint-point/
+▶ **Play:** https://alexhogarth.github.io/katrina-atlas/pint-point/
 
 ## How it plays
 
@@ -36,14 +36,14 @@ Fan-made and not affiliated with J D Wetherspoon. Map tiles © OpenStreetMap con
 ## Layout
 
 ```
-site/                 the static game (GitHub Pages serves this)
+site/                 the static game (served as a page of Katrina's Atlas)
   index.html  style.css  app.js
   data/pubs.json      built by tools/build_data.py
   vendor/leaflet/     Leaflet 1.9.4 (BSD-2)
 tools/
   fetch_wetherspoon.py  polite (~1 req/s), resumable fetch into data-raw/ws/
   build_data.py         data-raw/ws/*.json -> site/data/pubs.json (+ coverage stats)
-  deploy.sh             publish site/ to the gh-pages branch
+  publish_to_atlas.sh   copy site/ into Katrina's Atlas (wwwroot/pint-point/) and commit; --push to deploy
   og.html               source of site/og.png (link preview card)
 ```
 
@@ -53,7 +53,7 @@ tools/
 python3 tools/fetch_wetherspoon.py --refresh   # ~70 min for ~800 pubs
 python3 tools/build_data.py
 git add site/data/pubs.json && git commit -m "Refresh pint prices"
-tools/deploy.sh
+tools/publish_to_atlas.sh --push
 ```
 
 ## Running locally

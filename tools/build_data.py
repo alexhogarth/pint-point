@@ -27,6 +27,9 @@ def main():
             r = json.load(f)
         if r.get("lat") is None or r.get("lng") is None or not r.get("draught"):
             continue
+        if not (49.8 < r["lat"] < 61 and -8.8 < r["lng"] < 2):  # bad coordinates
+            print("  skipping (coords outside UK):", r.get("name"), r["lat"], r["lng"])
+            continue
         pints = {}
         for d in r["draught"]:
             name = norm(d["name"])

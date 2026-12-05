@@ -15,7 +15,7 @@ mkdir -p "$atlas/$rel"
 cp -r site/. "$atlas/$rel/"
 git -C "$atlas" add -A -- "$rel"
 if git -C "$atlas" diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
-git -C "$atlas" commit -q -m "Pint Point: update game (pint-point $src)"
+git -C "$atlas" commit -q -m "${MSG:-Pint Point: update game (pint-point $src)}"
 git -C "$atlas" log --oneline -1
 if [ "${1:-}" = "--push" ]; then
   git -C "$atlas" push origin main
